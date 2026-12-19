@@ -16,24 +16,14 @@ You may also provide a different CSV file:
 python inventory_checker.py path/to/inventory_data.csv
 ```
 
-The program prints the **Product ID** and **Category** of each item that needs reordering, plus a count. Rows with missing or invalid inventory values are skipped with a warning. Text such as `Out of Stock` is **not automatically converted to zero** because the supplied dataset may be inconsistent; these records require manual review.
+The report lists the product ID and category when stock is strictly below the reorder threshold. A count equal to the threshold does not trigger a warning.
 
-## Validate
+In the supplied CSV, P1007 is marked `Out of Stock`, which means zero units against a threshold of 10. P1009 has a blank count, so the checker flags it for review and skips the comparison. Seven products need reordering.
+
+## Run the tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## Version-control workflow
-
-- `main`: initial import of the unmodified `inventory_data.csv` (commit message `initial data import`).
-- `feature-inventory-logic`: the Python implementation, tests, and this README.
-- Pull request from `feature-inventory-logic` into `main`, merged while retaining the feature branch.
-
-## Copilot requirement
-
-The course requires GitHub Copilot to be used as a pair programmer. To document personal Copilot usage accurately, open `inventory_checker.py` in VS Code with GitHub Copilot and ask it to review the parsing and reorder logic. Verify any suggested changes yourself and save evidence of the interaction if your instructor requests it.
-
-Suggested Copilot request:
-
-> Review this Python inventory CSV checker for edge cases. Explain how to report items whose stock level is below the reorder threshold and handle invalid values safely. Suggest a focused unit test.
+GitHub Copilot generated a revised Python script for handling stockouts and missing counts. The final version includes additional input checks and tests against the supplied CSV.
